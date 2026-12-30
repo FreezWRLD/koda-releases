@@ -1,0 +1,81 @@
+# Refait le dépôt F-Droid à chaque version publiée, et le met sur GitHub Pages.
+name: F-Droid
+on:
+  release:
+    types: [released, deleted]
+  push:
+    branches: [main]
+    paths: [fdroid/**, .github/workflows/fdroid.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: fdroid
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install fdroidserver
+        run: pipx install fdroidserver==2.4.6
+      - name: Fetch the last versions
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        working-directory: fdroid
+        run: |
+          set -euo pipefail
+          mkdir -p repo
+          # Garde la date d'ajout des versions déjà connues
+          curl -fsSL -o repo/index-v2.json "https://freezwrld.github.io/koda-releases/fdroid/repo/index-v2.json" || rm -f repo/index-v2.json
+          app=com.koda.koda_app
+          for tag in $(gh release list --exclude-drafts --exclude-pre-releases --limit 5 --json tagName --jq '.[].tagName'); do
+            gh release download "$tag" --pattern update.json --output update.json --clobber
+            code=$(jq -e '.versionCode | numbers' update.json)
+            gh release download "$tag" --pattern koda.apk --output "repo/${app}_$code.apk"
+            echo "$(jq -r .sha256 update.json)  repo/${app}_$code.apk" | sha256sum -c
+            for locale in fr-FR en-US; do
+              mkdir -p "metadata/$app/$locale/changelogs"
+              jq -r '.notes[] | "* " + .' update.json > "metadata/$app/$locale/changelogs/$code.txt"
+            done
+          done
+          rm update.json
+      - name: Sign the index
+        env:
+          FDROID_KEYSTORE: ${{ secrets.FDROID_KEYSTORE }}
+          FDROID_KEYSTORE_PASS: ${{ secrets.FDROID_KEYSTORE_PASS }}
+        working-directory: fdroid
+        run: |
+          set -euo pipefail
+          trap 'rm -f keystore.p12' EXIT
+          (umask 077; base64 -d <<< "$FDROID_KEYSTORE" > keystore.p12)
+          chmod 600 config.yml
+          fdroid update --pretty
+          jq -e '.packages["com.koda.koda_app"].versions | length > 0' repo/index-v2.json
+      - name: Gather the site
+        run: |
+          mkdir -p site/fdroid
+          cp -r fdroid/repo site/fdroid/repo
+          echo '<!doctype html><meta charset="utf-8"><title>Koda</title><meta http-equiv="refresh" content="0; url=fdroid/repo/">' > site/index.html
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

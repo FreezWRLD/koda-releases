@@ -1,0 +1,11 @@
+Categories:
+  - Multimedia
+WebSite: https://github.com/FreezWRLD/koda-releases
+AuthorName: FreezWRLD
+Name: Koda
+AntiFeatures:
+  UpstreamNonFree:
+    fr-FR: Le code de Koda n'est pas public.
+    en-US: The source code of Koda is not public.
+# Une version signée par une autre clé n'entre pas dans le dépôt
+AllowedAPKSigningKeys: d800fcb1503001026307086c6a7f1e6971f59ce6371dab5e49bb90c44c544c71

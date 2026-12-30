@@ -1,0 +1,7 @@
+Koda goes along with the music your phone plays, in Metrolist or another player. The app is in French.
+
+* Lyrics synced by line or by word, with a 3D stage
+* Song recognition, in the app or from a bubble over the other apps
+* Koda Party: listen together and request songs
+* Koda Connect: control the music of your other devices
+* Koda Transcription: write lyrics from the sound

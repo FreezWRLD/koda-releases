@@ -1,0 +1,7 @@
+Koda accompagne la musique que joue ton téléphone, dans Metrolist ou un autre lecteur.
+
+* Paroles synchronisées ligne par ligne ou mot par mot, avec une scène 3D
+* Reconnaissance d'une chanson, dans l'application ou par une bulle au-dessus des autres
+* Koda Party : écouter à plusieurs et demander des titres
+* Koda Connect : piloter la musique de tes autres appareils
+* Koda Transcription : écrire les paroles depuis le son

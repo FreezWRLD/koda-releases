@@ -1,0 +1,4 @@
+*.p12
+*.apk
+fdroid/repo/
+fdroid/archive/
