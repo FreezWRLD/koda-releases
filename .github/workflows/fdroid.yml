@@ -44,8 +44,11 @@ jobs:
               mkdir -p "metadata/$app/$locale/changelogs"
               jq -r '.notes[] | "* " + .' update.json > "metadata/$app/$locale/changelogs/$code.txt"
             done
+            jq -r '"  - versionName: \(.versionName)\n    versionCode: \(.versionCode)"' update.json > "build-$code"
           done
-          rm update.json
+          # Sans cette liste, fdroid ignore les nouveautés de chaque version
+          { echo 'Builds:'; cat $(ls build-* | sort -V); } >> "metadata/$app.yml"
+          rm update.json build-*
       - name: Sign the index
         env:
           FDROID_KEYSTORE: ${{ secrets.FDROID_KEYSTORE }}
