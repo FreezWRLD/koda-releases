@@ -1,0 +1,150 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "items": [
+    {
+      "type": "theme",
+      "plan": "free",
+      "theme": {
+        "id": "tide",
+        "name": "Marée",
+        "author": "Koda Team",
+        "description": "Bleu de mer profonde et écume claire.",
+        "palette": {
+          "bgPrimary": "#06141B",
+          "bgSecondary": "#11303D",
+          "accent": "#4CC9E8",
+          "textPrimary": "#F1FBFF",
+          "textMuted": "#8FB3C0",
+          "glow": "#1F8FB3"
+        }
+      }
+    },
+    {
+      "type": "theme",
+      "plan": "free",
+      "theme": {
+        "id": "moss",
+        "name": "Sous-bois",
+        "author": "Koda Team",
+        "description": "Verts sourds de forêt après la pluie.",
+        "palette": {
+          "bgPrimary": "#0B120C",
+          "bgSecondary": "#1D2E1F",
+          "accent": "#8FCB7A",
+          "textPrimary": "#F4FBF1",
+          "textMuted": "#9BB096",
+          "glow": "#4E8F47"
+        }
+      }
+    },
+    {
+      "type": "theme",
+      "plan": "free",
+      "theme": {
+        "id": "terracotta",
+        "name": "Terre cuite",
+        "author": "Koda Team",
+        "description": "Argile chaude et murs au soleil.",
+        "palette": {
+          "bgPrimary": "#17100C",
+          "bgSecondary": "#3A2318",
+          "accent": "#E58A5B",
+          "textPrimary": "#FFF6EF",
+          "textMuted": "#BFA391",
+          "glow": "#B5552B"
+        }
+      }
+    },
+    {
+      "type": "theme",
+      "plan": "free",
+      "theme": {
+        "id": "sakura",
+        "name": "Cerisier",
+        "author": "Koda Team",
+        "description": "Rose poudré sur une nuit de printemps.",
+        "palette": {
+          "bgPrimary": "#160D14",
+          "bgSecondary": "#35202F",
+          "accent": "#F2A0C2",
+          "textPrimary": "#FFF4F9",
+          "textMuted": "#C0A0B0",
+          "glow": "#C75C8D"
+        }
+      }
+    },
+    {
+      "type": "theme",
+      "plan": "free",
+      "theme": {
+        "id": "graphite",
+        "name": "Graphite",
+        "author": "Koda Team",
+        "description": "Gris neutre, pour ne voir que les paroles.",
+        "palette": {
+          "bgPrimary": "#0E0F11",
+          "bgSecondary": "#24272B",
+          "accent": "#C7CDD6",
+          "textPrimary": "#F7F8FA",
+          "textMuted": "#9AA1AB",
+          "glow": "#6B7480"
+        }
+      }
+    },
+    {
+      "type": "theme",
+      "plan": "free",
+      "theme": {
+        "id": "lagoon",
+        "name": "Lagon",
+        "author": "Koda Team",
+        "description": "Turquoise franc et sable au crépuscule.",
+        "palette": {
+          "bgPrimary": "#04151A",
+          "bgSecondary": "#0E3A3C",
+          "accent": "#2EE6C5",
+          "textPrimary": "#EFFFFB",
+          "textMuted": "#8CB8B0",
+          "glow": "#12A08C"
+        }
+      }
+    },
+    {
+      "type": "theme",
+      "plan": "hobby",
+      "theme": {
+        "id": "velvet-stage",
+        "name": "Velours",
+        "author": "Koda Team",
+        "description": "Rouge de rideau de scène et dorures.",
+        "palette": {
+          "bgPrimary": "#14060A",
+          "bgSecondary": "#3B0F1C",
+          "accent": "#F0B95A",
+          "textPrimary": "#FFF7EA",
+          "textMuted": "#C39A8C",
+          "glow": "#A8263F"
+        }
+      }
+    },
+    {
+      "type": "theme",
+      "plan": "hobby",
+      "theme": {
+        "id": "aurora",
+        "name": "Aurore boréale",
+        "author": "Koda Team",
+        "description": "Vert et violet qui se croisent dans le froid.",
+        "palette": {
+          "bgPrimary": "#070B1A",
+          "bgSecondary": "#1C1F4A",
+          "accent": "#7CF5B5",
+          "textPrimary": "#F3FFF9",
+          "textMuted": "#98A6C4",
+          "glow": "#7B5CFF"
+        }
+      }
+    }
+  ]
+}
